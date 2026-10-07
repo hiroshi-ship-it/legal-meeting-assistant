@@ -1,0 +1,32 @@
+# 法律相談リアルタイム論点抽出アプリ — フェーズ1 依存パッケージ
+# Python 3.11+ を想定
+
+# --- UI ---
+streamlit>=1.40
+
+# --- Claude API ---
+anthropic>=0.69
+
+# --- 環境変数 (.env) ---
+python-dotenv>=1.0
+
+# --- 契約書読込 ---
+pypdf>=5.0          # PDF テキスト抽出
+python-docx>=1.1    # Word (.docx) テキスト抽出
+
+# --- 固有名詞マスキング (固有表現抽出) ---
+# GiNZA は日本語 spaCy モデル。未インストールでも masking.py は
+# 正規表現フォールバックで動作するが、精度のため導入を推奨。
+ginza>=5.2
+ja-ginza>=5.2
+spacy>=3.7
+
+# --- フェーズ2：リアルタイム音声（ステップ2a）---
+mlx-whisper>=0.4    # Apple Silicon ローカル文字起こし
+sounddevice>=0.4    # マイク集音（PortAudio）
+webrtcvad>=2.0      # 無音検出（軽量・torch不要）。silero-vad でも可
+numpy>=1.26         # 音声フレーム処理
+# 精度重視で silero-vad を使う場合（任意・torch を伴う）:
+# silero-vad>=5.1
+# whisper.cpp フォールバックを使う場合（任意）:
+# pywhispercpp>=1.2

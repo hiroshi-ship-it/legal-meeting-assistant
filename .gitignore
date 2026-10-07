@@ -1,0 +1,18 @@
+# --- 機密情報 ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- 出力物・一時ファイル（相談データは恒久保存しない方針）---
+output/
+*.log
+.DS_Store
+
+# --- エディタ ---
+.vscode/
+.idea/
