@@ -20,7 +20,7 @@ if curl -s http://localhost:8501/_stcore/health >/dev/null 2>&1; then
 fi
 
 # サーバー起動（ヘッドレス）→ 少し待ってブラウザを開く
-./.venv/bin/streamlit run app_live.py --server.headless true --server.port 8501 &
+./.venv/bin/streamlit run app_live.py --server.headless true --server.port 8501 --server.address 127.0.0.1 &
 SERVER_PID=$!
 
 # 起動待ち（最大 ~30 秒）
